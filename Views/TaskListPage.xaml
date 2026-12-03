@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:StudentTaskManager.ViewModels"
+    xmlns:models="clr-namespace:StudentTaskManager.Models"
+    x:Class="StudentTaskManager.Views.TaskListPage"
+    x:DataType="vm:TaskListViewModel"
+    Title="Tasks"
+    BackgroundColor="#F4F6FA">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="10">
+
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto">
+
+            <Label Text="My Tasks"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#243B67"
+                   VerticalOptions="Center"/>
+
+            <Button Grid.Column="1"
+                    Text="+ Add Task"
+                    Command="{Binding AddTaskCommand}"
+                    BackgroundColor="#243B67"
+                    TextColor="White"/>
+
+        </Grid>
+
+        <SearchBar Grid.Row="1"
+                   Placeholder="Search tasks..."
+                   Text="{Binding SearchText}"/>
+
+        <VerticalStackLayout Grid.Row="2">
+
+            <Label Text="Status"/>
+
+            <Picker SelectedItem="{Binding SelectedFilter}">
+                <Picker.Items>
+                    <x:String>All</x:String>
+                    <x:String>Completed</x:String>
+                    <x:String>Pending</x:String>
+                </Picker.Items>
+            </Picker>
+
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="15">
+
+            <VerticalStackLayout Grid.Column="0">
+
+                <Label Text="Priority"/>
+
+                <Picker SelectedItem="{Binding SelectedPriority}">
+                    <Picker.Items>
+                        <x:String>All</x:String>
+                        <x:String>Low</x:String>
+                        <x:String>Medium</x:String>
+                        <x:String>High</x:String>
+                    </Picker.Items>
+                </Picker>
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1">
+
+                <Label Text="Category"/>
+
+                <Picker SelectedItem="{Binding SelectedCategory}">
+                    <Picker.Items>
+                        <x:String>All</x:String>
+                        <x:String>Assignment</x:String>
+                        <x:String>Exam</x:String>
+                        <x:String>Other</x:String>
+                    </Picker.Items>
+                </Picker>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Tasks}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnTaskSelected"
+                        EmptyView="No tasks found">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:StudentTask">
+
+                    <Border BackgroundColor="White"
+                            Padding="15"
+                            Margin="0,0,0,10">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="{Binding Title}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#243B67"/>
+
+                            <Label Text="{Binding Description}"
+                                   TextColor="Gray"/>
+
+                            <Label Text="{Binding Category,
+                                   StringFormat='Category: {0}'}"
+                                   TextColor="#333333"/>
+
+                            <Label Text="{Binding DueDate,
+                                   StringFormat='Due: {0:dd/MM/yyyy}'}"
+                                   TextColor="#333333"/>
+
+                            <Label Text="{Binding Priority,
+                                   StringFormat='Priority: {0}'}"
+                                   TextColor="Orange"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
