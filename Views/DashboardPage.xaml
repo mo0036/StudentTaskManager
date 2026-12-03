@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:StudentTaskManager.ViewModels"
+    xmlns:models="clr-namespace:StudentTaskManager.Models"
+    x:Class="StudentTaskManager.Views.DashboardPage"
+    x:DataType="vm:DashboardViewModel"
+    Title="Dashboard"
+    BackgroundColor="#F4F6FA">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="Student Task Manager"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#243B67"/>
+
+            <Label Text="Welcome, Student!"
+                   FontSize="18"
+                   TextColor="Gray"/>
+
+            <Grid RowDefinitions="Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="20"
+                  ColumnSpacing="20">
+
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup>
+
+                        <VisualState x:Name="Narrow">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="0"/>
+                            </VisualState.StateTriggers>
+                        </VisualState>
+
+                        <VisualState x:Name="Wide">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="700"/>
+                            </VisualState.StateTriggers>
+
+                            <VisualState.Setters>
+
+                                <Setter TargetName="StatsPanel"
+                                        Property="Grid.ColumnSpan"
+                                        Value="1"/>
+
+                                <Setter TargetName="DeadlinesPanel"
+                                        Property="Grid.Row"
+                                        Value="0"/>
+
+                                <Setter TargetName="DeadlinesPanel"
+                                        Property="Grid.Column"
+                                        Value="1"/>
+
+                                <Setter TargetName="DeadlinesPanel"
+                                        Property="Grid.ColumnSpan"
+                                        Value="1"/>
+
+                            </VisualState.Setters>
+
+                        </VisualState>
+
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+
+                <VerticalStackLayout x:Name="StatsPanel"
+                                     Grid.Row="0"
+                                     Grid.ColumnSpan="2"
+                                     Spacing="10">
+
+                    <Border Padding="20"
+                            BackgroundColor="White">
+
+                        <VerticalStackLayout>
+
+                            <Label Text="Total Tasks"
+                                   TextColor="Black"/>
+
+                            <Label Text="{Binding TotalTasks}"
+                                   FontSize="32"
+                                   TextColor="#243B67"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <Border Padding="20"
+                            BackgroundColor="White">
+
+                        <VerticalStackLayout>
+
+                            <Label Text="Completed Tasks"
+                                   TextColor="Black"/>
+
+                            <Label Text="{Binding CompletedTasks}"
+                                   FontSize="32"
+                                   TextColor="Green"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <Border Padding="20"
+                            BackgroundColor="White">
+
+                        <VerticalStackLayout>
+
+                            <Label Text="Pending Tasks"
+                                   TextColor="Black"/>
+
+                            <Label Text="{Binding PendingTasks}"
+                                   FontSize="32"
+                                   TextColor="#A65D00"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="DeadlinesPanel"
+                                     Grid.Row="1"
+                                     Grid.ColumnSpan="2"
+                                     Spacing="10">
+
+                    <Label Text="Upcoming Deadlines"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#243B67"/>
+
+                    <VerticalStackLayout
+                        Spacing="10"
+                        BindableLayout.ItemsSource="{Binding UpcomingTasks}">
+
+                        <BindableLayout.EmptyView>
+
+                            <Label Text="No upcoming deadlines"
+                                   TextColor="Gray"/>
+
+                        </BindableLayout.EmptyView>
+
+                        <BindableLayout.ItemTemplate>
+
+                            <DataTemplate x:DataType="models:StudentTask">
+
+                                <Border BackgroundColor="White"
+                                        Padding="15">
+
+                                    <VerticalStackLayout Spacing="8">
+
+                                        <Label Text="{Binding Title}"
+                                               FontSize="20"
+                                               FontAttributes="Bold"
+                                               TextColor="#243B67"/>
+
+                                        <Label Text="{Binding Category,
+                                               StringFormat='Category: {0}'}"
+                                               TextColor="#333333"/>
+
+                                        <Label Text="{Binding DueDate,
+                                               StringFormat='Due: {0:dd/MM/yyyy}'}"
+                                               TextColor="#333333"/>
+
+                                        <Label Text="{Binding Priority,
+                                               StringFormat='Priority: {0}'}"
+                                               TextColor="#A65D00"/>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </BindableLayout.ItemTemplate>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:StudentTaskManager.ViewModels"
+    x:Class="StudentTaskManager.Views.TaskDetailsPage"
+    x:DataType="vm:TaskDetailsViewModel"
+    Title="Task Details"
+    BackgroundColor="#F4F6FA">
+
+    <ScrollView>
+
+        <Grid Padding="20"
+              RowDefinitions="Auto,Auto,Auto"
+              ColumnDefinitions="*,*"
+              RowSpacing="20"
+              ColumnSpacing="20">
+
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup>
+
+                    <VisualState x:Name="Narrow">
+                        <VisualState.StateTriggers>
+                            <AdaptiveTrigger MinWindowWidth="0"/>
+                        </VisualState.StateTriggers>
+                    </VisualState>
+
+                    <VisualState x:Name="Wide">
+                        <VisualState.StateTriggers>
+                            <AdaptiveTrigger MinWindowWidth="700"/>
+                        </VisualState.StateTriggers>
+
+                        <VisualState.Setters>
+
+                            <Setter TargetName="DetailsPanel"
+                                    Property="Grid.ColumnSpan"
+                                    Value="1"/>
+
+                            <Setter TargetName="ActionsPanel"
+                                    Property="Grid.Row"
+                                    Value="1"/>
+
+                            <Setter TargetName="ActionsPanel"
+                                    Property="Grid.Column"
+                                    Value="1"/>
+
+                            <Setter TargetName="ActionsPanel"
+                                    Property="Grid.ColumnSpan"
+                                    Value="1"/>
+
+                        </VisualState.Setters>
+                    </VisualState>
+
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+
+            <Label Grid.Row="0"
+                   Grid.ColumnSpan="2"
+                   Text="{Binding SelectedTask.Title}"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#243B67"/>
+
+            <Border x:Name="DetailsPanel"
+                    Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    BackgroundColor="White"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Description"
+                           FontAttributes="Bold"
+                           TextColor="#333333"/>
+
+                    <Label Text="{Binding SelectedTask.Description}"
+                           TextColor="#333333"/>
+
+                    <Label Text="{Binding SelectedTask.Category,
+                           StringFormat='Category: {0}'}"
+                           TextColor="#333333"/>
+
+                    <Label Text="{Binding SelectedTask.DueDate,
+                           StringFormat='Due: {0:dd/MM/yyyy}'}"
+                           TextColor="#333333"/>
+
+                    <Label Text="{Binding SelectedTask.Priority,
+                           StringFormat='Priority: {0}'}"
+                           TextColor="#A65D00"/>
+
+                    <Label Text="Completed"
+                           TextColor="#333333"/>
+
+                    <CheckBox
+                        IsChecked="{Binding SelectedTask.IsCompleted, Mode=OneWay}"
+                        IsEnabled="False"
+                        SemanticProperties.Description="Task completion status"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <VerticalStackLayout x:Name="ActionsPanel"
+                                 Grid.Row="2"
+                                 Grid.ColumnSpan="2"
+                                 Spacing="15">
+
+                <Button Text="Mark as Completed"
+                        MinimumHeightRequest="48"
+                        Command="{Binding CompleteCommand}"
+                        BackgroundColor="Green"
+                        TextColor="White"/>
+
+                <Button Text="Edit Task"
+                        MinimumHeightRequest="48"
+                        Command="{Binding EditCommand}"
+                        BackgroundColor="#243B67"
+                        TextColor="White"/>
+
+                <Button Text="Delete Task"
+                        MinimumHeightRequest="48"
+                        Command="{Binding DeleteCommand}"
+                        BackgroundColor="#B91C1C"
+                        TextColor="White"/>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </ScrollView>
+
+</ContentPage>
